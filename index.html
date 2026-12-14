@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e35">
+  <meta name="description" content="Découvrez le Maroc autrement : histoire, art, patrimoine et conseils pour préparer votre séjour à l'occasion de la Coupe du Monde FIFA 2030.">
+  <title>Maroc, mille et une rencontres — Guide du voyageur 2030</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #173e35;
+      --green-deep: #102e28;
+      --cream: #f8f5ed;
+      --paper: #fffdf8;
+      --terracotta: #c65e3b;
+      --gold: #d7ad61;
+      --ink: #20332e;
+      --muted: #6d7770;
+      --line: #e7e1d5;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    :root[data-theme="ocean"] {
+      --green: #214f68;
+      --green-deep: #17394d;
+      --terracotta: #287c8e;
+      --gold: #d3b86c;
+    }
+    :root[data-theme="sunset"] {
+      --green: #70443a;
+      --green-deep: #4b302b;
+      --terracotta: #bd553f;
+      --gold: #d9a849;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 20;
+      padding: 12px 16px;
+      background: white;
+      color: var(--green);
+    }
+    .skip-link:focus { top: 12px; }
+
+    .announcement {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 7px 18px;
+      background: var(--green-deep);
+      color: #f7f0df;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .announcement span { color: var(--gold); }
+
+    .site-header {
+      position: relative;
+      z-index: 5;
+      background: var(--paper);
+      border-bottom: 1px solid rgba(32, 51, 46, .08);
+    }
+    .nav-wrap {
+      width: min(1200px, calc(100% - 48px));
+      min-height: 82px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 41px;
+      height: 41px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--terracotta);
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 1;
+    }
+    .brand-name {
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+    .brand-name small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.5vw, 35px);
+    }
+    .main-nav a {
+      color: #46534d;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .main-nav a:hover, .main-nav a:focus-visible { color: var(--terracotta); }
+    .theme-select {
+      min-height: 36px;
+      padding: 0 28px 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--paper);
+      color: var(--green);
+      font: 600 11px var(--sans);
+      cursor: pointer;
+    }
+    .nav-cta, .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: var(--terracotta);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: #a94c30; transform: translateY(-1px); }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--green);
+      color: white;
+      isolation: isolate;
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      inset: 0;
+    }
+    .hero::before {
+      background:
+        linear-gradient(90deg, rgba(13, 37, 32, .91) 0%, rgba(13, 37, 32, .78) 42%, rgba(13, 37, 32, .18) 100%),
+        url("https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2200&q=85") center 48% / cover;
+    }
+    .hero::after {
+      inset: auto 0 0;
+      height: 120px;
+      background: linear-gradient(transparent, rgba(13, 37, 32, .3));
+    }
+    .hero-content {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 88px 0 112px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 21px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 34px; height: 1px; background: var(--gold); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 700px;
+      margin-bottom: 20px;
+      font-family: var(--serif);
+      font-size: clamp(46px, 6.7vw, 82px);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.04;
+    }
+    .hero h1 em { color: #e9c984; font-weight: 500; }
+    .hero-copy {
+      max-width: 490px;
+      margin-bottom: 31px;
+      color: rgba(255,255,255,.82);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
+    .button-outline {
+      border-color: rgba(255,255,255,.55);
+      background: transparent;
+      color: white;
+    }
+    .button-outline:hover { background: rgba(255,255,255,.12); }
+    .hero-note {
+      position: absolute;
+      right: max(24px, calc((100% - 1200px) / 2));
+      bottom: 34px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.8);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero-note::before { width: 30px; height: 1px; background: var(--gold); content: ""; }
+
+    .welcome-strip {
+      position: relative;
+      z-index: 2;
+      width: min(1080px, calc(100% - 48px));
+      margin: -42px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 25px 20px;
+      background: var(--paper);
+      box-shadow: 0 12px 35px rgba(30, 43, 36, .09);
+    }
+    .welcome-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 3px 14px;
+    }
+    .welcome-item + .welcome-item { border-left: 1px solid var(--line); }
+    .welcome-icon { color: var(--terracotta); font-size: 21px; }
+    .welcome-item strong { display: block; color: var(--green); font-size: 12px; }
+    .welcome-item span:last-child { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+
+    .football-section { padding-top: 90px; padding-bottom: 94px; background: #efe9dd; }
+    .football-intro { max-width: 760px; margin: 0 auto 38px; text-align: center; }
+    .football-intro .eyebrow { justify-content: center; color: var(--terracotta); }
+    .football-intro .eyebrow::before { background: var(--terracotta); }
+    .football-intro h2 { margin-bottom: 14px; color: var(--green); font-family: var(--serif); font-size: clamp(34px, 4.3vw, 52px); font-weight: 500; letter-spacing: -.025em; line-height: 1.12; }
+    .football-intro > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .football-feature { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 20px; }
+    .football-feature-secondary { margin-top: 20px; }
+    .football-copy { padding: 31px; background: var(--paper); }
+    .football-copy h3 { margin-bottom: 11px; color: var(--green); font-family: var(--serif); font-size: 25px; font-weight: 600; }
+    .football-copy p { margin-bottom: 15px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .football-copy p:last-child { margin-bottom: 0; }
+    .football-highlight { margin-top: 19px; padding: 15px 17px; border-left: 3px solid var(--terracotta); background: #f5f0e5; color: var(--ink); font-size: 11px; line-height: 1.75; }
+    .football-highlight strong { color: var(--green); }
+    .football-photo { min-height: 375px; margin: 0; overflow: hidden; background: var(--green); }
+    .football-photo img { width: 100%; height: 100%; min-height: 375px; display: block; object-fit: cover; }
+    .football-photo figcaption { padding: 11px 14px; background: var(--paper); color: var(--muted); font-size: 9px; line-height: 1.6; }
+    .football-photo figcaption a { color: var(--green); }
+    .football-photo figcaption .license-link { white-space: nowrap; }
+    .football-history { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-top: 20px; }
+    .football-milestone { padding: 20px 19px; border: 1px solid rgba(23,62,53,.13); background: rgba(255,253,248,.72); }
+    .football-milestone time { display: block; margin-bottom: 10px; color: var(--terracotta); font-family: var(--serif); font-size: 25px; font-weight: 600; }
+    .football-milestone h3 { margin-bottom: 7px; color: var(--green); font-family: var(--serif); font-size: 17px; font-weight: 600; }
+    .football-milestone p { margin-bottom: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .football-more { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    .football-more article { padding: 24px; background: var(--green); color: white; }
+    .football-more h3 { margin-bottom: 9px; color: #f0d496; font-family: var(--serif); font-size: 21px; font-weight: 500; }
+    .football-more p { margin-bottom: 0; color: rgba(255,255,255,.82); font-size: 11px; line-height: 1.8; }
+    .football-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 21px; }
+    .football-links a { color: var(--green); font-size: 11px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .football-note { margin: 17px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+
+    .section {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 104px 0;
+    }
+    .section-heading { max-width: 610px; margin: 0 auto 43px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; color: var(--terracotta); }
+    .section-heading .eyebrow::before { background: var(--terracotta); }
+    .section-heading h2 {
+      margin-bottom: 13px;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
+      letter-spacing: -.025em;
+      line-height: 1.15;
+    }
+    .section-heading > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    .discover-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .discover-card {
+      min-height: 262px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      padding: 26px;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      isolation: isolate;
+    }
+    .discover-card::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(15, 37, 31, .9), rgba(15, 37, 31, .06) 80%);
+      content: "";
+      transition: background .25s ease;
+    }
+    .discover-card::after {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      content: "";
+      transition: transform .45s ease;
+    }
+    .discover-card:hover::after { transform: scale(1.05); }
+    .card-history::after { background-image: url("https://images.unsplash.com/photo-1512813195386-6cf811ad3542?auto=format&fit=crop&w=900&q=80"); }
+    .card-art::after { background-image: url("https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=80"); }
+    .card-heritage::after { background-image: url("https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=900&q=80"); }
+    .card-tag {
+      align-self: flex-start;
+      margin-bottom: auto;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.46);
+      color: white;
+      font-size: 9px;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .discover-card h3 { margin: 28px 0 7px; font-family: var(--serif); font-size: 25px; font-weight: 500; }
+    .discover-card p { margin-bottom: 0; color: rgba(255,255,255,.8); font-size: 11px; line-height: 1.6; }
+    .card-arrow { position: absolute; right: 24px; bottom: 26px; color: var(--gold); font-size: 20px; }
+
+    .cities-section { padding-top: 20px; }
+    .city-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .city-card { overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
+    .city-image { height: 190px; background-position: center; background-size: cover; }
+    .city-rabat { background-image: url("https://images.unsplash.com/photo-1553603227-2358aabe821e?auto=format&fit=crop&w=900&q=80"); }
+    .city-casablanca { background-image: url("https://images.unsplash.com/photo-1512813195386-6cf811ad3542?auto=format&fit=crop&w=900&q=80"); }
+    .city-marrakech { background-image: url("https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=80"); }
+    .city-fez { background-image: url("https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=900&q=80"); }
+    .city-tangier { background-image: url("https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=80"); }
+    .city-agadir { background-image: url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80"); }
+    .city-copy { padding: 21px; }
+    .city-region { margin-bottom: 8px; color: var(--terracotta); font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .city-copy h3 { margin-bottom: 8px; color: var(--green); font-family: var(--serif); font-size: 23px; font-weight: 500; }
+    .city-copy p { margin-bottom: 13px; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .city-highlight { padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); font-size: 10px; line-height: 1.6; }
+    .city-highlight strong { color: var(--green); }
+    .editorial-note { margin: 20px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+
+    .story-section { background: var(--paper); }
+    .story-inner { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 95px 0; }
+    .story-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 42px; }
+    .story-step { position: relative; padding: 26px 22px 10px; border-top: 1px solid var(--gold); }
+    .story-step::before { position: absolute; top: -5px; left: 22px; width: 9px; height: 9px; border-radius: 50%; background: var(--terracotta); content: ""; }
+    .story-date { margin-bottom: 12px; color: var(--terracotta); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .story-step h3 { margin-bottom: 9px; color: var(--green); font-family: var(--serif); font-size: 19px; font-weight: 600; }
+    .story-step p { margin-bottom: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+
+    .culture-section { padding-top: 92px; padding-bottom: 98px; }
+    .culture-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .culture-card { padding: 25px 23px; border: 1px solid var(--line); background: var(--paper); }
+    .culture-number { display: inline-grid; width: 35px; height: 35px; margin-bottom: 19px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--terracotta); font-family: var(--serif); font-size: 16px; }
+    .culture-card h3 { margin-bottom: 10px; color: var(--green); font-family: var(--serif); font-size: 21px; font-weight: 600; }
+    .culture-card p { margin-bottom: 12px; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .culture-card p:last-child { margin-bottom: 0; }
+    .culture-card strong { color: var(--ink); }
+
+    .audience-section { background: #efe9dd; }
+    .audience-inner { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 92px 0 98px; }
+    .audience-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 65px; }
+    .audience-intro .eyebrow { color: var(--terracotta); }
+    .audience-intro .eyebrow::before { background: var(--terracotta); }
+    .audience-intro h2 {
+      margin-bottom: 15px;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 45px);
+      font-weight: 500;
+      line-height: 1.14;
+    }
+    .audience-intro > p:last-child { color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .audience-panel { padding: 28px; background: var(--paper); box-shadow: 0 8px 26px rgba(30, 43, 36, .06); }
+    .audience-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .audience-tab {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: transparent;
+      color: #58635c;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .audience-tab[aria-selected="true"], .audience-tab:hover {
+      border-color: var(--green);
+      background: var(--green);
+      color: white;
+    }
+    .audience-result { min-height: 214px; padding-top: 23px; }
+    .audience-result h3 { margin-bottom: 9px; color: var(--green); font-family: var(--serif); font-size: 23px; font-weight: 500; }
+    .audience-result p { margin-bottom: 15px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .profile-plan { display: grid; gap: 8px; margin: 0 0 17px; padding: 0; list-style: none; }
+    .profile-plan li { position: relative; padding-left: 17px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .profile-plan li::before { position: absolute; left: 0; color: var(--terracotta); content: "✦"; }
+    .audience-result a { color: var(--terracotta); font-size: 11px; font-weight: 700; text-decoration: none; }
+    .audience-result a:hover { text-decoration: underline; }
+
+    .practical-section { padding-top: 96px; padding-bottom: 100px; }
+    .practical-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .practical-card { min-height: 174px; padding: 22px 19px; border: 1px solid var(--line); background: var(--paper); }
+    .practical-icon { display: block; margin-bottom: 19px; color: var(--terracotta); font-size: 23px; }
+    .practical-card h3 { margin-bottom: 7px; color: var(--green); font-family: var(--serif); font-size: 18px; font-weight: 600; }
+    .practical-card p { margin-bottom: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .practical-link { display: inline-block; margin-top: 27px; color: var(--terracotta); font-size: 12px; font-weight: 700; text-decoration: none; }
+    .planning-details { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 30px; }
+    .planning-details details { border: 1px solid var(--line); background: var(--paper); }
+    .planning-details summary { position: relative; padding: 16px 42px 16px 17px; color: var(--green); font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; }
+    .planning-details summary::-webkit-details-marker { display: none; }
+    .planning-details summary::after { position: absolute; right: 17px; color: var(--terracotta); content: "+"; font-size: 18px; line-height: 1; }
+    .planning-details details[open] summary::after { content: "−"; }
+    .planning-details details p { margin: 0; padding: 0 17px 17px; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .planning-note { margin: 16px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+
+    .closing {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 24px;
+      background: var(--green);
+      color: white;
+      text-align: center;
+      isolation: isolate;
+    }
+    .closing::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(215,173,97,.1), transparent 55%),
+        repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 14deg, rgba(255,255,255,.025) 14deg 15deg);
+      content: "";
+    }
+    .closing .eyebrow { justify-content: center; }
+    .closing h2 { margin-bottom: 13px; font-family: var(--serif); font-size: clamp(32px, 4vw, 47px); font-weight: 500; }
+    .closing > p:not(.eyebrow) { margin-bottom: 25px; color: rgba(255,255,255,.77); font-size: 13px; }
+    .site-footer { padding: 28px 24px; background: var(--green-deep); color: rgba(255,255,255,.7); }
+    .footer-inner {
+      width: min(1120px, 100%);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 10px;
+    }
+    .footer-inner p { margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: rgba(255,255,255,.75); text-decoration: none; }
+    .footer-links a:hover { color: white; }
+
+    :focus-visible { outline: 3px solid #e8bd6b; outline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .nav-wrap { gap: 18px; }
+      .main-nav { gap: 12px; }
+      .main-nav a { font-size: 11px; }
+      .nav-cta { padding: 0 12px; font-size: 11px; }
+      .audience-layout { gap: 35px; }
+      .football-history { grid-template-columns: repeat(2, 1fr); }
+      .city-grid { grid-template-columns: repeat(2, 1fr); }
+      .story-grid { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
+      .practical-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .announcement { font-size: 9px; letter-spacing: .07em; }
+      .nav-wrap { width: calc(100% - 36px); min-height: 70px; }
+      .menu-toggle { display: grid; place-items: center; margin-left: auto; }
+      .nav-cta { display: none; }
+      .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 9px 18px 17px;
+        border-top: 1px solid var(--line);
+        background: var(--paper);
+        box-shadow: 0 12px 16px rgba(30,43,36,.08);
+      }
+      .main-nav.is-open { display: flex; flex-direction: column; }
+      .main-nav a { padding: 12px 5px; border-bottom: 1px solid var(--line); font-size: 13px; }
+      .hero { min-height: 570px; }
+      .hero::before {
+        background:
+          linear-gradient(90deg, rgba(13,37,32,.88), rgba(13,37,32,.53)),
+          url("https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1300&q=80") center / cover;
+      }
+      .hero-content, .section, .audience-inner { width: calc(100% - 38px); }
+      .hero-content { padding: 72px 0 105px; }
+      .hero h1 { font-size: clamp(32px, 12vw, 67px); }
+      .hero-copy { max-width: 420px; font-size: 14px; }
+      .hero-note { right: 19px; bottom: 23px; font-size: 8px; }
+      .welcome-strip { width: calc(100% - 38px); grid-template-columns: 1fr; margin-top: -28px; padding: 10px 18px; }
+      .welcome-item { justify-content: flex-start; padding: 13px 3px; }
+      .welcome-item + .welcome-item { border-top: 1px solid var(--line); border-left: 0; }
+      .section { padding: 76px 0; }
+      .football-section { padding-top: 72px; padding-bottom: 76px; }
+      .football-feature, .football-more { grid-template-columns: 1fr; }
+      .football-copy { padding: 23px; }
+      .football-photo, .football-photo img { min-height: 250px; }
+      .football-history { gap: 9px; }
+      .football-milestone { padding: 16px 14px; }
+      .discover-grid { grid-template-columns: 1fr; gap: 13px; }
+      .discover-card { min-height: 230px; }
+      .cities-section { padding-top: 0; }
+      .city-grid, .culture-grid { grid-template-columns: 1fr; }
+      .city-image { height: 210px; }
+      .story-inner { width: calc(100% - 38px); padding: 74px 0; }
+      .story-grid { grid-template-columns: 1fr; gap: 5px; }
+      .story-step { padding: 21px 16px 21px 25px; }
+      .story-step::before { left: 0; }
+      .culture-section { padding-top: 74px; padding-bottom: 76px; }
+      .audience-inner { padding: 75px 0; }
+      .audience-layout { grid-template-columns: 1fr; gap: 23px; }
+      .audience-intro, .audience-panel { min-width: 0; }
+      .audience-panel { padding: 20px; }
+      .audience-result { min-height: 190px; }
+      .practical-section { padding-top: 74px; }
+      .practical-grid { gap: 10px; }
+      .practical-card { min-height: 170px; padding: 17px 14px; }
+      .planning-details { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 380px) {
+      .brand-name { max-width: calc(100vw - 148px); font-size: 14px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .practical-grid { grid-template-columns: 1fr; }
+      .practical-card { min-height: 145px; }
+      .football-history { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="announcement"><span>✦</span> Le Maroc vous accueille pour la Coupe du Monde FIFA 2030 <span>✦</span></div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#accueil" aria-label="Maroc, mille et une rencontres — accueil">
+        <span class="brand-mark" aria-hidden="true">م</span>
+        <span class="brand-name">Maroc, mille et une rencontres<small>Le guide du voyageur · 2030</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="main-nav" id="navigation" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#football">Football</a>
+        <a href="#histoire">Histoire</a>
+        <a href="#art">Art &amp; culture</a>
+        <a href="#gastronomie">Gastronomie</a>
+        <a href="#patrimoine">Patrimoine</a>
+        <a href="#infos-pratiques">Infos pratiques</a>
+        <a href="#a-propos">À propos</a>
+        <select class="theme-select" id="theme-select" aria-label="Changer les couleurs du site">
+          <option value="default">Couleurs d’origine</option>
+          <option value="ocean">Bleu océan</option>
+          <option value="sunset">Terracotta</option>
+        </select>
+      </nav>
+      <a class="nav-cta" href="#infos-pratiques">Préparer ma visite <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Bienvenue au Maroc · 2030</p>
+        <h1 id="hero-title">Un match.<br><em>Mille émotions.</em></h1>
+        <p class="hero-copy">Venez pour le football, laissez-vous surprendre par tout le reste. Des médinas vivantes aux horizons de l’Atlas, découvrez un Maroc généreux, créatif et inoubliable.</p>
+        <div class="hero-actions">
+          <a class="button" href="#decouvrir">Explorer le Maroc <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="#infos-pratiques">Organiser mon séjour</a>
+        </div>
+      </div>
+      <div class="hero-note">Maroc · Terre de rencontres</div>
+    </section>
+
+    <div class="welcome-strip" aria-label="Quelques repères sur le Maroc">
+      <div class="welcome-item"><span class="welcome-icon" aria-hidden="true">✦</span><div><strong>Entre Méditerranée et Atlantique</strong><span>Des paysages qui changent à chaque étape</span></div></div>
+      <div class="welcome-item"><span class="welcome-icon" aria-hidden="true">⌂</span><div><strong>Une hospitalité légendaire</strong><span>Le sens de l’accueil, tout simplement</span></div></div>
+      <div class="welcome-item"><span class="welcome-icon" aria-hidden="true">✧</span><div><strong>Une culture à vivre</strong><span>À découvrir au rythme de vos envies</span></div></div>
+    </div>
+
+    <section class="section football-section" id="football" aria-labelledby="football-title">
+      <div class="football-intro">
+        <p class="eyebrow">Le ballon rond, fierté nationale</p>
+        <h2 id="football-title">Le football marocain : une passion qui rassemble</h2>
+        <p>Des Lions de l’Atlas aux clubs de quartier, le football se vit dans les tribunes, les cafés et les rues. Découvrez les grands moments de son histoire et quelques repères pour partager cette passion pendant votre séjour.</p>
+      </div>
+      <div class="football-feature">
+        <article class="football-copy">
+          <h3>Les Lions de l’Atlas, un parcours historique</h3>
+          <p>L’équipe nationale masculine, surnommée les Lions de l’Atlas, a marqué la Coupe du Monde 2022 au Qatar. Après avoir terminé en tête de son groupe, le Maroc a éliminé l’Espagne aux tirs au but puis battu le Portugal en quart de finale. Son parcours s’est arrêté en demi-finale contre la France ; l’équipe a ensuite terminé quatrième.</p>
+          <p>Le Maroc est ainsi devenu le premier pays africain et arabe à atteindre les demi-finales d’une Coupe du Monde masculine. Une aventure portée par une défense solidaire, l’énergie des supporters et un groupe de joueurs aux parcours internationaux.</p>
+          <div class="football-highlight"><strong>À retenir :</strong> le surnom « Lions de l’Atlas » fait référence à l’emblème national et à l’Atlas, la grande chaîne montagneuse qui traverse le pays. Le rouge et le vert du maillot rappellent les couleurs du drapeau marocain.</div>
+        </article>
+        <figure class="football-photo">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Moroccan_national_team_vs_Paraguay.jpg_%28cropped%29.jpg/960px-Moroccan_national_team_vs_Paraguay.jpg_%28cropped%29.jpg" alt="Photo de groupe de l’équipe nationale marocaine avant son match amical contre le Paraguay, en mars 2026" loading="lazy" decoding="async">
+          <figcaption>Les Lions de l’Atlas avant le match amical Maroc–Paraguay, 31 mars 2026. Photo : Abdelali Bentarki / Ali Graphy Pic, via <a href="https://commons.wikimedia.org/wiki/File:Moroccan_national_team_vs_Paraguay.jpg_(cropped).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, licence <a class="license-link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</figcaption>
+        </figure>
+      </div>
+      <div class="football-history" aria-label="Quelques dates du football marocain">
+        <article class="football-milestone"><time datetime="1976">1976</time><h3>Champion d’Afrique</h3><p>Le Maroc remporte sa première Coupe d’Afrique des Nations masculine, lors du tournoi disputé en Éthiopie.</p></article>
+        <article class="football-milestone"><time datetime="1986">1986</time><h3>Une première africaine</h3><p>Au Mexique, le Maroc devient la première sélection africaine à atteindre la phase à élimination directe d’une Coupe du Monde masculine.</p></article>
+        <article class="football-milestone"><time datetime="2022">2022</time><h3>Dans le dernier carré</h3><p>Au Qatar, les Lions de l’Atlas atteignent les demi-finales, une première pour une équipe africaine et arabe.</p></article>
+        <article class="football-milestone"><time datetime="2025">2025</time><h3>Les Lionceaux brillent</h3><p>La sélection marocaine des moins de 20 ans remporte la Coupe du Monde U-20 de la FIFA au Chili.</p></article>
+      </div>
+      <div class="football-more">
+        <article>
+          <h3>Un football au féminin en plein essor</h3>
+          <p>La sélection féminine marocaine, les Lionnes de l’Atlas, a disputé la finale de la Coupe d’Afrique des Nations féminine en 2022 puis en 2024. La Coupe du Monde féminine 2023 a marqué la première qualification du Maroc à cette compétition et la première participation d’un pays arabe. Les clubs, les académies et les jeunes joueuses contribuent à faire grandir la discipline.</p>
+        </article>
+        <article>
+          <h3>La ferveur des clubs et des stades</h3>
+          <p>Le championnat professionnel Botola Pro réunit des clubs suivis dans tout le pays, comme le Wydad et le Raja de Casablanca, l’AS FAR de Rabat ou la Renaissance Sportive de Berkane. Les derbys et les chants des supporters font partie de la culture sportive locale ; chaque stade a toutefois ses règles et ses modalités d’accès.</p>
+        </article>
+      </div>
+      <div class="football-feature football-feature-secondary">
+        <figure class="football-photo">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Neil_El_Aynaoui_Brahim_Diaz_Achraf_Hakimi_Morocco_v_Norway_7_June_2026-85.jpg/1280px-Neil_El_Aynaoui_Brahim_Diaz_Achraf_Hakimi_Morocco_v_Norway_7_June_2026-85.jpg" alt="Neil El Aynaoui, Brahim Díaz et Achraf Hakimi pendant la rencontre Maroc–Norvège du 7 juin 2026" loading="lazy" decoding="async">
+          <figcaption>Neil El Aynaoui, Brahim Díaz et Achraf Hakimi pendant Maroc–Norvège, 7 juin 2026. Photo : Bryan Berlin / WikiPortraits, via <a href="https://commons.wikimedia.org/wiki/File:Neil_El_Aynaoui_Brahim_Diaz_Achraf_Hakimi_Morocco_v_Norway_7_June_2026-85.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, licence <a class="license-link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</figcaption>
+        </figure>
+        <article class="football-copy">
+          <h3>Supporter les Lions de l’Atlas au Maroc</h3>
+          <p>Lors d’un match, les cafés et espaces publics peuvent se remplir rapidement. Arrivez en avance, respectez les consignes des organisateurs et demandez avant de photographier les personnes autour de vous.</p>
+          <p>Pour les rencontres de la Coupe du Monde 2030, vérifiez auprès des canaux officiels les villes hôtes, le calendrier, les billets, les accès aux stades et les règles de transport. Les informations pratiques seront confirmées par la FIFA et les organisateurs.</p>
+          <div class="football-highlight"><strong>Pour découvrir le football local :</strong> consultez les calendriers et conditions de billetterie des clubs et organisateurs avant de vous déplacer. Les dates, horaires et stades peuvent changer.</div>
+        </article>
+      </div>
+      <div class="football-links" aria-label="Sources officielles">
+        <a href="https://www.fifa.com/en/tournaments/mens/worldcup/2022" target="_blank" rel="noopener noreferrer">Archives de la Coupe du Monde 2022 sur FIFA.com ↗</a>
+        <a href="https://www.fifa.com/en/tournaments/mens/u20worldcup/chile-2025" target="_blank" rel="noopener noreferrer">Coupe du Monde U-20 2025 sur FIFA.com ↗</a>
+        <a href="https://frmf.ma/" target="_blank" rel="noopener noreferrer">Fédération Royale Marocaine de Football ↗</a>
+      </div>
+      <p class="football-note">Les résultats mentionnés concernent des compétitions terminées. Les programmes, qualifications et informations liés à la Coupe du Monde 2030 sont susceptibles d’évoluer ; référez-vous aux sources officielles pour les annonces à jour.</p>
+    </section>
+
+    <section class="section" id="decouvrir" aria-labelledby="discover-title">
+      <div class="section-heading">
+        <p class="eyebrow">Un pays, tant de récits</p>
+        <h2 id="discover-title">Découvrez le Maroc<br>au-delà du stade</h2>
+        <p>Franchissez les portes d’un patrimoine vivant, entre savoir-faire séculaires, créativité contemporaine et histoires partagées.</p>
+      </div>
+      <div class="discover-grid">
+        <a class="discover-card card-history" id="histoire-card" href="#histoire">
+          <span class="card-tag">Des siècles d’échanges</span>
+          <h3>Histoire</h3>
+          <p>Des dynasties aux villes impériales, des récits qui traversent le temps.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="discover-card card-art" id="art-card" href="#art">
+          <span class="card-tag">Des gestes et des couleurs</span>
+          <h3>Art &amp; culture</h3>
+          <p>Artisanat, musique, cuisine : la beauté se cache dans chaque détail.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="discover-card card-heritage" id="patrimoine-card" href="#patrimoine">
+          <span class="card-tag">À chaque ville son âme</span>
+          <h3>Patrimoine</h3>
+          <p>Médinas, kasbahs et jardins : des lieux à contempler et à partager.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section cities-section" id="destinations" aria-labelledby="cities-title">
+      <div class="section-heading">
+        <p class="eyebrow">Six villes, six ambiances</p>
+        <h2 id="cities-title">Choisissez votre prochaine escale</h2>
+        <p>Le Maroc se découvre par contrastes. Voici quelques idées pour composer votre voyage, selon vos envies et le temps dont vous disposez.</p>
+      </div>
+      <div class="city-grid">
+        <article class="city-card">
+          <div class="city-image city-rabat" role="img" aria-label="Vue urbaine de Rabat"></div>
+          <div class="city-copy"><p class="city-region">La capitale · Côte Atlantique</p><h3>Rabat</h3><p>Une capitale à taille humaine, entre patrimoine historique et douceur de vivre. Flânez autour de la kasbah des Oudayas et du site du Chellah, puis rejoignez le bord de mer.</p><div class="city-highlight"><strong>À ne pas manquer :</strong> les Oudayas, la tour Hassan et les jardins andalous.</div></div>
+        </article>
+        <article class="city-card">
+          <div class="city-image city-casablanca" role="img" aria-label="Architecture de Casablanca"></div>
+          <div class="city-copy"><p class="city-region">La métropole · Côte Atlantique</p><h3>Casablanca</h3><p>Une grande ville tournée vers l’océan, où les façades Art déco côtoient une vie urbaine trépidante. Découvrez les quartiers à pied et prévoyez du temps pour les déplacements.</p><div class="city-highlight"><strong>À ne pas manquer :</strong> la mosquée Hassan II (visites selon horaires et conditions), la corniche et le centre Art déco.</div></div>
+        </article>
+        <article class="city-card">
+          <div class="city-image city-marrakech" role="img" aria-label="Médina de Marrakech"></div>
+          <div class="city-copy"><p class="city-region">La ville rouge · Contreforts de l’Atlas</p><h3>Marrakech</h3><p>Une médina animée, des jardins paisibles et des échoppes pleines de couleurs. Le matin est idéal pour explorer les monuments et les souks avant l’affluence de l’après-midi.</p><div class="city-highlight"><strong>À ne pas manquer :</strong> la place Jemaa el-Fna, le palais de la Bahia et le jardin Majorelle (réservation conseillée).</div></div>
+        </article>
+        <article class="city-card">
+          <div class="city-image city-fez" role="img" aria-label="Architecture traditionnelle de Fès"></div>
+          <div class="city-copy"><p class="city-region">La cité savante · Nord intérieur</p><h3>Fès</h3><p>Au cœur d’une médina historique, les métiers d’art et les savoir-faire se transmettent dans un dédale de ruelles. Une visite guidée aide à mieux comprendre ce patrimoine vivant.</p><div class="city-highlight"><strong>À ne pas manquer :</strong> Fès el-Bali, les médersas et les ateliers d’artisans, dans le respect des espaces de travail.</div></div>
+        </article>
+        <article class="city-card">
+          <div class="city-image city-tangier" role="img" aria-label="Paysage côtier près de Tanger"></div>
+          <div class="city-copy"><p class="city-region">La porte du détroit · Nord</p><h3>Tanger</h3><p>Face au détroit de Gibraltar, Tanger mêle atmosphère méditerranéenne, cafés littéraires et longues vues sur la mer. La ville se prête bien à une promenade entre médina et front de mer.</p><div class="city-highlight"><strong>À ne pas manquer :</strong> la kasbah, le Grand Socco et le cap Spartel, en vérifiant les temps de trajet.</div></div>
+        </article>
+        <article class="city-card">
+          <div class="city-image city-agadir" role="img" aria-label="Littoral atlantique du Maroc"></div>
+          <div class="city-copy"><p class="city-region">La baie ensoleillée · Sud Atlantique</p><h3>Agadir</h3><p>Une escale balnéaire pour respirer l’air marin et découvrir la région du Souss. Combinez plage et promenade en ville, ou organisez une excursion avec un prestataire local.</p><div class="city-highlight"><strong>À ne pas manquer :</strong> la baie, la kasbah d’Agadir Oufella et les produits de l’arganeraie.</div></div>
+        </article>
+      </div>
+      <p class="editorial-note">Les distances, horaires d’ouverture et modalités de visite peuvent évoluer. Vérifiez les informations auprès des sites officiels et des offices de tourisme avant de vous déplacer. Les villes hôtes, lieux des matchs et transports liés à la compétition seront à confirmer via les annonces officielles de la FIFA et des organisateurs.</p>
+    </section>
+
+    <section class="story-section" id="histoire-details" aria-labelledby="story-title">
+      <div class="story-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Des racines anciennes, un pays vivant</p>
+          <h2 id="story-title">Une histoire façonnée par les rencontres</h2>
+          <p>Peuples amazighs, dynasties, routes caravanières et échanges méditerranéens ont contribué à façonner l’identité plurielle du Maroc.</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-step"><p class="story-date">Depuis l’Antiquité</p><h3>Des carrefours de civilisations</h3><p>Les territoires du Maroc voient se succéder et se côtoyer des cultures amazighes, phéniciennes, romaines et africaines. Les traces de Volubilis témoignent encore de ces échanges.</p></article>
+          <article class="story-step"><p class="story-date">À partir du VIIIᵉ siècle</p><h3>Les premières dynasties</h3><p>La dynastie idrisside contribue à l’émergence d’un pouvoir politique local et à la fondation de Fès, qui devient au fil du temps un grand centre de savoir et d’artisanat.</p></article>
+          <article class="story-step"><p class="story-date">XIᵉ–XVIᵉ siècles</p><h3>Des empires et des villes</h3><p>Almoravides, Almohades puis Mérinides et Saadiens marquent le territoire : architecture, écoles, remparts et jardins portent la mémoire de ces périodes.</p></article>
+          <article class="story-step"><p class="story-date">Du XVIIᵉ siècle à aujourd’hui</p><h3>Un patrimoine en mouvement</h3><p>La dynastie alaouite, les échanges avec le monde et les transformations contemporaines façonnent un Maroc où traditions, langues et créations actuelles dialoguent.</p></article>
+        </div>
+        <a class="practical-link" href="#histoire">Explorer l’histoire du Maroc <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section culture-section" id="art-details" aria-labelledby="culture-title">
+      <div class="section-heading">
+        <p class="eyebrow">Les sens en éveil</p>
+        <h2 id="culture-title">L’art de vivre marocain</h2>
+        <p>La culture se découvre dans les gestes du quotidien : prendre le temps, écouter, goûter et regarder les artisans à l’œuvre.</p>
+      </div>
+      <div class="culture-grid">
+        <article class="culture-card"><span class="culture-number" aria-hidden="true">01</span><h3>Des savoir-faire à admirer</h3><p>Le <strong>zellige</strong> assemble des pièces de terre cuite émaillée en motifs géométriques. Le travail du cuir, du bois, du métal et du plâtre révèle lui aussi une grande maîtrise artisanale.</p><p>Dans les souks, demandez avant de photographier une personne ou son atelier et prenez le temps d’échanger.</p></article>
+        <article class="culture-card"><span class="culture-number" aria-hidden="true">02</span><h3>Une table généreuse</h3><p>Couscous, tajines, pains partagés, salades et pâtisseries racontent des traditions régionales et familiales. Les recettes varient d’une maison et d’une ville à l’autre.</p><p>Signalez vos allergies ou restrictions alimentaires avant de commander. Le thé à la menthe est souvent un moment d’accueil et de convivialité.</p></article>
+        <article class="culture-card"><span class="culture-number" aria-hidden="true">03</span><h3>Des rythmes et des voix</h3><p>Musique amazighe, répertoires gnaoua, chants andalous et expressions populaires composent un paysage sonore riche, transmis et renouvelé par les artistes.</p><p>Renseignez-vous sur les festivals et concerts pendant vos dates de séjour ; les programmes changent selon les saisons.</p></article>
+      </div>
+      <a class="practical-link" href="#art">Découvrir l’art et la culture <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section id="histoire" aria-label="Histoire du Maroc"></section>
+    <section id="art" aria-label="Art et culture du Maroc"></section>
+    <section id="gastronomie" aria-label="Gastronomie du Maroc"></section>
+    <section id="patrimoine" aria-label="Patrimoine du Maroc"></section>
+
+    <section class="audience-section" aria-labelledby="audience-title">
+      <div class="audience-inner audience-layout">
+        <div class="audience-intro">
+          <p class="eyebrow">Votre voyage, votre Maroc</p>
+          <h2 id="audience-title">À chacun sa façon de vivre l’aventure.</h2>
+          <p>Vous venez pour un match, un reportage ou une escapade ? Choisissez votre profil pour découvrir quelques idées qui vous ressemblent.</p>
+        </div>
+        <div class="audience-panel">
+          <div class="audience-tabs" role="tablist" aria-label="Choisir votre profil de voyageur">
+            <button class="audience-tab" id="tab-supporters" type="button" role="tab" aria-selected="true" aria-controls="audience-result" data-profile="supporters">Supporteurs</button>
+            <button class="audience-tab" id="tab-journalistes" type="button" role="tab" aria-selected="false" aria-controls="audience-result" data-profile="journalistes" tabindex="-1">Journalistes</button>
+            <button class="audience-tab" id="tab-familles" type="button" role="tab" aria-selected="false" aria-controls="audience-result" data-profile="familles" tabindex="-1">Familles</button>
+            <button class="audience-tab" id="tab-couples" type="button" role="tab" aria-selected="false" aria-controls="audience-result" data-profile="couples" tabindex="-1">En couple</button>
+            <button class="audience-tab" id="tab-jeunes" type="button" role="tab" aria-selected="false" aria-controls="audience-result" data-profile="jeunes" tabindex="-1">Jeunes voyageurs</button>
+          </div>
+          <div class="audience-result" id="audience-result" role="tabpanel" aria-labelledby="tab-supporters" tabindex="0" aria-live="polite">
+            <h3>Vibrez au rythme du Maroc</h3>
+            <p>Entre deux rencontres, goûtez à l’ambiance des places, partagez un thé à la menthe et explorez les quartiers autour de votre ville d’accueil.</p>
+            <ul class="profile-plan">
+              <li>Avant le match : repérez votre stade et le trajet depuis votre hébergement.</li>
+              <li>Entre deux rencontres : découvrez un monument ou un marché avec un guide local.</li>
+              <li>Le soir : goûtez une spécialité régionale dans un lieu recommandé.</li>
+            </ul>
+            <a href="#infos-pratiques">Nos conseils pour votre séjour <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section practical-section" id="infos-pratiques" aria-labelledby="practical-title">
+      <div class="section-heading">
+        <p class="eyebrow">L’esprit tranquille</p>
+        <h2 id="practical-title">Les bons repères<br>pour partir serein</h2>
+        <p>Quelques informations utiles pour profiter pleinement de votre séjour. Pensez à vérifier les consignes officielles avant votre départ.</p>
+      </div>
+      <div class="practical-grid">
+        <article class="practical-card"><span class="practical-icon" aria-hidden="true">⌖</span><h3>Se déplacer</h3><p>Train, autocars interurbains, taxis et transports urbains : comparez les trajets et vérifiez les horaires auprès des opérateurs. En ville, prévoyez du temps pour les embouteillages.</p></article>
+        <article class="practical-card"><span class="practical-icon" aria-hidden="true">◷</span><h3>Réserver à l’avance</h3><p>Les périodes de grands événements sont très demandées. Réservez un hébergement avec conditions claires et gardez une copie de vos confirmations.</p></article>
+        <article class="practical-card"><span class="practical-icon" aria-hidden="true">د.م.</span><h3>Monnaie &amp; paiements</h3><p>La monnaie est le dirham marocain (MAD). Les moyens de paiement acceptés varient : prévoyez une solution de secours et vérifiez les frais de votre banque.</p></article>
+        <article class="practical-card"><span class="practical-icon" aria-hidden="true">✦</span><h3>Langues &amp; connexion</h3><p>L’arabe et l’amazighe sont les langues officielles ; la darija est très présente dans les échanges quotidiens. Vérifiez vos options de téléphone avant le départ.</p></article>
+        <article class="practical-card"><span class="practical-icon" aria-hidden="true">♧</span><h3>Respecter les usages</h3><p>Une tenue adaptée aux lieux visités et une demande de permission avant une photo sont de bonnes habitudes. Les règles peuvent varier selon les sites.</p></article>
+        <article class="practical-card"><span class="practical-icon" aria-hidden="true">⚽</span><h3>Jour de match</h3><p>Consultez les informations officielles concernant les billets, l’accès au stade, les objets autorisés et les transports le jour de l’événement.</p></article>
+      </div>
+      <div class="planning-details" aria-label="Questions fréquentes avant le départ">
+        <details>
+          <summary>Ai-je besoin d’un visa pour entrer au Maroc ?</summary>
+          <p>Les conditions dépendent de votre nationalité, du motif et de la durée du séjour. Vérifiez les règles auprès des autorités consulaires marocaines avant de réserver ou de voyager ; assurez-vous également que votre document de voyage est valide.</p>
+        </details>
+        <details>
+          <summary>Comment organiser les trajets entre plusieurs villes ?</summary>
+          <p>Choisissez d’abord les villes et le temps disponible, puis comparez train, autocar et voiture. Les temps de trajet et les horaires varient selon l’itinéraire et la période : confirmez-les auprès des opérateurs avant le départ.</p>
+        </details>
+        <details>
+          <summary>Comment préparer une visite en famille ?</summary>
+          <p>Prévoyez des pauses, de l’eau et un itinéraire souple. Contactez à l’avance les hébergements et lieux de visite pour vérifier les équipements, l’accessibilité et les services adaptés à votre famille.</p>
+        </details>
+        <details>
+          <summary>Où trouver les informations officielles pour la Coupe du Monde ?</summary>
+          <p>Pour les billets, le calendrier des matchs, les stades, les accréditations presse et les règles d’accès, fiez-vous uniquement aux communications de la FIFA et des organisateurs. Les détails peuvent évoluer à l’approche de 2030.</p>
+        </details>
+      </div>
+      <p class="planning-note">Ce guide donne des repères généraux et ne remplace pas les informations officielles. Vérifiez les formalités d’entrée, les conseils de voyage, les horaires, les tarifs et les conditions d’accès avant votre départ.</p>
+    </section>
+
+    <section class="closing" id="a-propos" aria-labelledby="closing-title">
+      <p class="eyebrow">Marhaba · Bienvenue</p>
+      <h2 id="closing-title">Le Maroc se raconte mieux ensemble.</h2>
+      <p>Préparez votre visite et venez écrire votre propre histoire.</p>
+      <a class="button" href="#decouvrir">Laissez-vous inspirer <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© <span id="year">2030</span> Maroc, mille et une rencontres · Un guide pour les visiteurs</p>
+      <div class="footer-links"><a href="#a-propos">À propos</a><a href="#gastronomie">Gastronomie</a><a href="#infos-pratiques">Infos pratiques</a><a href="#accueil">Retour en haut ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".main-nav");
+    const themeSelect = document.querySelector("#theme-select");
+    const savedTheme = localStorage.getItem("maroc-theme") || "default";
+    if (["default", "ocean", "sunset"].includes(savedTheme)) {
+      themeSelect.value = savedTheme;
+      if (savedTheme !== "default") document.documentElement.dataset.theme = savedTheme;
+    }
+    themeSelect.addEventListener("change", () => {
+      const theme = themeSelect.value;
+      if (theme === "default") delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = theme;
+      localStorage.setItem("maroc-theme", theme);
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navigation.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+      }
+    });
+
+    const profileContent = {
+      supporters: {
+        title: "Vibrez au rythme du Maroc",
+        text: "Faites de votre séjour une expérience qui ne s’arrête pas au coup de sifflet. Gardez une marge entre les visites et les horaires de match.",
+        plan: [
+          "Avant le match : repérez votre stade, les accès et le trajet depuis votre hébergement.",
+          "Entre deux rencontres : découvrez un monument ou un marché avec un guide local.",
+          "Le soir : goûtez une spécialité régionale dans un lieu recommandé."
+        ],
+        link: "Nos conseils pour votre séjour"
+      },
+      journalistes: {
+        title: "Trouvez votre prochain récit",
+        text: "Au-delà de la compétition, prenez le temps de rencontrer les acteurs culturels et de comprendre les réalités locales.",
+        plan: [
+          "Repérez les lieux et interlocuteurs liés à votre sujet avant le déplacement.",
+          "Demandez l’autorisation avant d’enregistrer ou de photographier une personne.",
+          "Vérifiez les procédures d’accréditation et les zones autorisées auprès des organisateurs."
+        ],
+        link: "Préparer votre séjour"
+      },
+      familles: {
+        title: "Des souvenirs pour tous les âges",
+        text: "Un programme aéré aide petits et grands à profiter des visites, des temps de repos et de la fête.",
+        plan: [
+          "Alternez une visite courte avec un jardin, une pause ou une activité calme.",
+          "Vérifiez poussette, accessibilité, sanitaires et tarifs familiaux auprès des sites.",
+          "Gardez les coordonnées de votre hébergement et un point de rendez-vous."
+        ],
+        link: "Voir les infos pratiques"
+      },
+      couples: {
+        title: "Une escapade à deux",
+        text: "Composez un séjour entre découverte culturelle, belles tables et moments de calme, sans multiplier les trajets.",
+        plan: [
+          "Choisissez un quartier central pour explorer à pied et limiter les déplacements.",
+          "Réservez à l’avance les restaurants ou visites qui vous tiennent à cœur.",
+          "Gardez une demi-journée libre pour une promenade ou une découverte spontanée."
+        ],
+        link: "Laissez-vous inspirer"
+      },
+      jeunes: {
+        title: "À vous les découvertes",
+        text: "Entre culture, nature, sport et vie urbaine, construisez un itinéraire adapté à votre temps et à votre budget.",
+        plan: [
+          "Comparez les transports et réservez les longues étapes à l’avance.",
+          "Explorez les marchés et adresses locales en respectant les usages et les habitants.",
+          "Prévoyez une marge pour les retours tardifs et partagez votre itinéraire."
+        ],
+        link: "Explorer les idées de visite"
+      }
+    };
+
+    const tabs = Array.from(document.querySelectorAll(".audience-tab"));
+    const result = document.querySelector("#audience-result");
+
+    function selectProfile(tab, moveFocus = false) {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+
+      const profile = profileContent[tab.dataset.profile];
+      result.setAttribute("aria-labelledby", tab.id);
+      const plan = profile.plan.map((item) => `<li>${item}</li>`).join("");
+      result.innerHTML = `<h3>${profile.title}</h3><p>${profile.text}</p><ul class="profile-plan">${plan}</ul><a href="#infos-pratiques">${profile.link} <span aria-hidden="true">→</span></a>`;
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectProfile(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        selectProfile(tabs[nextIndex], true);
+      });
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    const integratedPages = [
+      ["histoire", "histoire.html"],
+      ["art", "art.html"],
+      ["gastronomie", "gastronomie.html"],
+      ["patrimoine", "patrimoine.html"],
+      ["a-propos", "a-propos.html"]
+    ];
+    const pageAnchors = {
+      "histoire.html": "#histoire",
+      "art.html": "#art",
+      "gastronomie.html": "#gastronomie",
+      "patrimoine.html": "#patrimoine",
+      "a-propos.html": "#a-propos",
+      "index.html": "#accueil"
+    };
+
+    function normalizeInternalLinks(root = document) {
+      root.querySelectorAll("a[href]").forEach((link) => {
+        const original = link.getAttribute("href");
+        if (!original || /^(?:https?:|mailto:|tel:|javascript:)/i.test(original)) return;
+
+        if (original.startsWith("#")) {
+          const destination = document.querySelector(original);
+          if (!destination) {
+            const legacyHashes = {
+              "#histoire-details": "#histoire",
+              "#art-details": "#art",
+              "#culture-details": "#art",
+              "#decouverte": "#decouvrir"
+            };
+            if (legacyHashes[original]) link.setAttribute("href", legacyHashes[original]);
+          }
+          return;
+        }
+
+        const cleanHref = original.split(/[?#]/)[0].replace(/\\/g, "/");
+        const fileName = cleanHref.split("/").pop().toLowerCase();
+        const hashIndex = original.indexOf("#");
+        const hash = hashIndex >= 0 ? original.slice(hashIndex) : "";
+
+        if (pageAnchors[fileName]) {
+          if (hash && document.querySelector(hash)) {
+            link.setAttribute("href", hash);
+          } else {
+            link.setAttribute("href", pageAnchors[fileName]);
+          }
+        }
+      });
+    }
+
+    normalizeInternalLinks();
+
+    function loadScriptOnce(src) {
+      if (document.querySelector(`script[src="${src}"]`)) return;
+      const script = document.createElement("script");
+      script.src = src;
+      document.body.appendChild(script);
+    }
+
+    async function integratePage(anchorId, fileName) {
+      const target = document.querySelector(`#${anchorId}`);
+      if (!target) return;
+
+      try {
+        const response = await fetch(fileName);
+        if (!response.ok) throw new Error(`Impossible de charger ${fileName}`);
+        const html = await response.text();
+        const parsed = new DOMParser().parseFromString(html, "text/html");
+        const main = parsed.querySelector("main");
+        if (!main) throw new Error(`Contenu absent dans ${fileName}`);
+
+        const fragment = document.createDocumentFragment();
+        Array.from(main.children).forEach((element) => {
+          if (!element.classList.contains("page-hero")) fragment.appendChild(document.importNode(element, true));
+        });
+        target.appendChild(fragment);
+
+        normalizeInternalLinks(target);
+
+        if (anchorId === "gastronomie") {
+          loadScriptOnce("gastronomie.js");
+          loadScriptOnce("assistant-gastronomie.js");
+        }
+      } catch (error) {
+        target.innerHTML = `<p style="padding:24px">Cette section n’a pas pu être chargée.</p>`;
+        console.error(error);
+      }
+    }
+
+    if (!document.querySelector('link[href="details.css"]')) {
+      const detailsStyles = document.createElement("link");
+      detailsStyles.rel = "stylesheet";
+      detailsStyles.href = "details.css";
+      document.head.appendChild(detailsStyles);
+    }
+
+    integratedPages.forEach(([anchorId, fileName]) => integratePage(anchorId, fileName));
+  </script>
+</body>
+</html>

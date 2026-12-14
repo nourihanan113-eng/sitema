@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e35">
+  <meta name="description" content="Explorez les spécialités culinaires des régions du Maroc sur une carte interactive.">
+  <title>Gastronomie du Maroc — Maroc, mille et une rencontres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="details.css">
+  <script src="gastronomie.js" defer></script>
+  <script src="assistant-gastronomie.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="announcement"><span>✦</span> Le Maroc vous accueille pour la Coupe du Monde FIFA 2030 <span>✦</span></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html#accueil" aria-label="Maroc, mille et une rencontres — accueil">
+        <span class="brand-mark" aria-hidden="true">م</span>
+        <span class="brand-name">Maroc, mille et une rencontres<small>Le guide du voyageur · 2030</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="index.html#accueil">Accueil</a>
+        <a href="index.html#football">Football</a>
+        <a href="histoire.html">Histoire</a>
+        <a href="art.html">Art &amp; culture</a>
+        <a href="gastronomie.html" aria-current="page">Gastronomie</a>
+        <a href="#assistant">Assistant</a>
+        <a href="patrimoine.html">Patrimoine</a>
+        <a href="index.html#infos-pratiques">Infos pratiques</a>
+        <a href="a-propos.html">À propos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero" aria-labelledby="page-title">
+      <p class="breadcrumb"><a href="index.html">Accueil</a> / Gastronomie</p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Un voyage au fil des saveurs</p>
+          <h1 id="page-title">La cuisine du Maroc</h1>
+          <p>Des côtes atlantiques aux oasis du Sud, chaque étape révèle des recettes, des produits et des traditions de table. Choisissez une ville sur la carte pour découvrir une spécialité de sa région.</p>
+          <div class="hero-actions"><a class="button button-light" href="#carte">Explorer la carte <span aria-hidden="true">↓</span></a><a class="button" href="#assistant">Poser une question <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <figure class="hero-image">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Moroccan_food_tagine.jpg/960px-Moroccan_food_tagine.jpg" alt="Tajine marocain garni de viande et de légumes" fetchpriority="high">
+          <figcaption>Un tajine marocain. Photo : Kim sosita, <a href="https://commons.wikimedia.org/wiki/File:Moroccan_food_tagine.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section" id="carte" aria-labelledby="carte-title">
+      <div class="intro">
+        <p class="eyebrow">16 escales gourmandes</p>
+        <h2 id="carte-title">Choisissez une ville, découvrez ses saveurs</h2>
+        <p>Sélectionnez l’une des régions indiquées sur la carte ou dans la liste pour découvrir un plat marocain et sa photo. La carte reprend les anciens noms régionaux qui y figurent.</p>
+      </div>
+
+      <div class="food-explorer">
+        <section class="map-panel" aria-label="Carte interactive des villes marocaines">
+          <div class="map-heading"><span class="map-dot" aria-hidden="true"></span> Cliquez sur une région</div>
+          <div class="map-frame">
+            <div class="map-image-wrap">
+              <img class="morocco-map-image" src="assets/carte-maroc-regions.png" alt="Carte du Maroc avec les anciennes régions administratives nommées">
+              <button class="map-marker" type="button" data-region="tanger" style="--x:81%;--y:6%" aria-label="Choisir Tanger-Tétouan" title="Tanger-Tétouan"></button>
+              <button class="map-marker" type="button" data-region="al-hoceima" style="--x:82%;--y:12%" aria-label="Choisir Taza-Al Hoceïma-Taounate" title="Taza-Al Hoceïma-Taounate"></button>
+              <button class="map-marker" type="button" data-region="kenitra" style="--x:62%;--y:11%" aria-label="Choisir Gharb-Chrarda" title="Gharb-Chrarda"></button>
+              <button class="map-marker" type="button" data-region="oujda" style="--x:90%;--y:18%" aria-label="Choisir l’Oriental" title="L’Oriental"></button>
+              <button class="map-marker" type="button" data-region="fes" style="--x:76%;--y:19%" aria-label="Choisir Fès-Boulemane" title="Fès-Boulemane"></button>
+              <button class="map-marker" type="button" data-region="rabat" style="--x:63%;--y:20%" aria-label="Choisir Rabat-Salé" title="Rabat-Salé"></button>
+              <button class="map-marker" type="button" data-region="casablanca" style="--x:57%;--y:17%" aria-label="Choisir le Grand Casablanca" title="Grand Casablanca"></button>
+              <button class="map-marker" type="button" data-region="chaouia" style="--x:64%;--y:25%" aria-label="Choisir Chaouia-Ouardigha" title="Chaouia-Ouardigha"></button>
+              <button class="map-marker" type="button" data-region="beni-mellal" style="--x:68%;--y:29%" aria-label="Choisir Tadla-Azilal" title="Tadla-Azilal"></button>
+              <button class="map-marker" type="button" data-region="meknes" style="--x:81%;--y:27%" aria-label="Choisir Meknès-Tafilalet" title="Meknès-Tafilalet"></button>
+              <button class="map-marker" type="button" data-region="safi" style="--x:58%;--y:28%" aria-label="Choisir Doukkala-Abda" title="Doukkala-Abda"></button>
+              <button class="map-marker" type="button" data-region="marrakech" style="--x:50%;--y:32%" aria-label="Choisir Marrakech-Tensift-Al Haouz" title="Marrakech-Tensift-Al Haouz"></button>
+              <button class="map-marker" type="button" data-region="agadir" style="--x:58%;--y:41%" aria-label="Choisir Souss-Massa-Drâa" title="Souss-Massa-Drâa"></button>
+              <button class="map-marker" type="button" data-region="guelmim" style="--x:47%;--y:54%" aria-label="Choisir Guelmim-Es Semara" title="Guelmim-Es Semara"></button>
+              <button class="map-marker" type="button" data-region="laayoune" style="--x:28%;--y:69%" aria-label="Choisir Laâyoune-Boujdour" title="Laâyoune-Boujdour"></button>
+              <button class="map-marker" type="button" data-region="dakhla" style="--x:18%;--y:85%" aria-label="Choisir Oued Ed-Dahab-Lagouira" title="Oued Ed-Dahab-Lagouira"></button>
+            </div>
+          </div>
+          <p class="map-note">Carte fournie par vous · cliquez sur un point ou choisissez une région ci-dessous.</p>
+        </section>
+
+        <section class="dish-card" aria-labelledby="dish-name" aria-live="polite">
+          <div class="dish-image-wrap">
+            <img id="dish-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Moroccan_food_tagine.jpg/960px-Moroccan_food_tagine.jpg" alt="Tajine marocain garni de viande et de légumes" fetchpriority="high">
+            <a class="dish-image-credit" id="dish-credit" href="https://commons.wikimedia.org/wiki/File:Moroccan_food_tagine.jpg" target="_blank" rel="noopener noreferrer">Kim sosita · Wikimedia Commons · CC BY-SA 4.0</a>
+          </div>
+          <div class="dish-copy">
+            <p class="eyebrow" id="dish-region">Marrakech-Safi · Marrakech</p>
+            <h2 id="dish-name">La tanjia marrakchie</h2>
+            <p id="dish-description">Spécialité emblématique de Marrakech, la tanjia est préparée dans une jarre en terre avec de la viande, du citron confit, de l’ail et des épices. Elle cuit longuement à l’étouffée et se partage traditionnellement entre convives.</p>
+            <div class="dish-highlight"><span>À découvrir</span><strong id="dish-accompaniment">Une cuisson lente et parfumée, au cœur des traditions de la ville ocre.</strong></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="region-picker" role="group" aria-label="Choisir une région">
+        <button class="region-button" type="button" data-region="tanger" aria-pressed="false"><span>Tanger-Tétouan</span><small>Bissara</small></button>
+        <button class="region-button" type="button" data-region="al-hoceima" aria-pressed="false"><span>Taza-Al Hoceïma-Taounate</span><small>Tajine marocain</small></button>
+        <button class="region-button" type="button" data-region="kenitra" aria-pressed="false"><span>Gharb-Chrarda</span><small>Couscous tfaya</small></button>
+        <button class="region-button" type="button" data-region="oujda" aria-pressed="false"><span>L’Oriental</span><small>Bissara</small></button>
+        <button class="region-button" type="button" data-region="fes" aria-pressed="false"><span>Fès-Boulemane</span><small>Pastilla d’agneau</small></button>
+        <button class="region-button" type="button" data-region="rabat" aria-pressed="false"><span>Rabat-Salé</span><small>Couscous tfaya</small></button>
+        <button class="region-button" type="button" data-region="casablanca" aria-pressed="false"><span>Grand Casablanca</span><small>Tajine marocain</small></button>
+        <button class="region-button" type="button" data-region="chaouia" aria-pressed="false"><span>Chaouia-Ouardigha</span><small>Couscous tfaya</small></button>
+        <button class="region-button" type="button" data-region="beni-mellal" aria-pressed="false"><span>Tadla-Azilal</span><small>Tajine marocain</small></button>
+        <button class="region-button" type="button" data-region="meknes" aria-pressed="false"><span>Meknès-Tafilalet</span><small>Medfouna de Rissani</small></button>
+        <button class="region-button" type="button" data-region="safi" aria-pressed="false"><span>Doukkala-Abda</span><small>Couscous tfaya</small></button>
+        <button class="region-button" type="button" data-region="marrakech" aria-pressed="false"><span>Marrakech-Tensift-Al Haouz</span><small>Tajine marocain</small></button>
+        <button class="region-button" type="button" data-region="agadir" aria-pressed="false"><span>Souss-Massa-Drâa</span><small>Tajine marocain</small></button>
+        <button class="region-button" type="button" data-region="guelmim" aria-pressed="false"><span>Guelmim-Es Semara</span><small>Couscous marocain</small></button>
+        <button class="region-button" type="button" data-region="laayoune" aria-pressed="false"><span>Laâyoune-Boujdour</span><small>Tajine marocain</small></button>
+        <button class="region-button" type="button" data-region="dakhla" aria-pressed="false"><span>Oued Ed-Dahab-Lagouira</span><small>Tajine marocain</small></button>
+      </div>
+
+      <div class="info-band food-info">
+        <h2>Une cuisine généreuse et plurielle</h2>
+        <p>Les plats présentés sont des exemples : les ingrédients, les noms et les façons de cuisiner peuvent changer d’une ville à l’autre et d’un foyer à l’autre. Pour les allergies ou les régimes particuliers, prenez le temps de vérifier les ingrédients avec le personnel du restaurant.</p>
+        <div class="inline-links"><a href="art.html">Explorer l’art et la culture →</a><a href="index.html#infos-pratiques">Préparer son séjour →</a></div>
+      </div>
+    </section>
+
+    <section class="content-section assistant-section" id="assistant" aria-labelledby="assistant-title">
+      <div class="intro">
+        <p class="eyebrow" id="assistant-eyebrow">Votre assistant de voyage</p>
+        <h2 id="assistant-title">Posez vos questions à l’assistant</h2>
+        <p id="assistant-intro">Posez des questions sur le Maroc ou tout autre sujet. L’assistant répond dans la langue de votre choix.</p>
+      </div>
+      <div class="assistant-panel">
+        <div class="assistant-toolbar">
+          <div>
+            <strong class="assistant-name" id="assistant-name">Assistant du Maroc</strong>
+            <span class="assistant-status" id="assistant-status">Propulsé par Google Gemini · vos messages sont transmis à Google pour traitement.</span>
+          </div>
+          <label class="assistant-language-label" id="assistant-language-label" for="assistant-language">Langue</label>
+          <select class="assistant-language" id="assistant-language" name="language">
+            <option value="fr" lang="fr">Français</option>
+            <option value="en" lang="en">English</option>
+            <option value="es" lang="es">Español</option>
+            <option value="ar" lang="ar">العربية</option>
+          </select>
+        </div>
+        <div class="assistant-log" id="assistant-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation avec l’assistant">
+          <div class="chat-message assistant-message" lang="fr" dir="ltr">
+            <span class="chat-author" id="assistant-greeting-author">Assistant</span>
+            <p id="assistant-greeting">Bonjour ! Posez-moi vos questions sur le Maroc ou sur tout autre sujet.</p>
+          </div>
+        </div>
+        <div class="assistant-suggestions" id="assistant-suggestions" role="group" aria-label="Questions suggérées">
+          <button class="assistant-suggestion" type="button">Que visiter à Fès en une journée ?</button>
+          <button class="assistant-suggestion" type="button">Quelle est la meilleure période pour visiter le Maroc ?</button>
+          <button class="assistant-suggestion" type="button">Comment dire « merci » en darija ?</button>
+        </div>
+        <form class="assistant-form" id="assistant-form">
+          <label class="visually-hidden" id="assistant-question-label" for="assistant-question">Votre message</label>
+          <input id="assistant-question" name="question" type="text" maxlength="400" autocomplete="off" placeholder="Écrivez votre question…" required>
+          <button class="button assistant-send" id="assistant-send" type="submit">Envoyer</button>
+        </form>
+        <p class="assistant-note" id="assistant-note">Évitez de partager des informations personnelles ou sensibles. Les réponses peuvent contenir des erreurs.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><p>© 2030 Maroc, mille et une rencontres · Guide du voyageur</p><div class="footer-links"><a href="index.html#accueil">Accueil</a><a href="#assistant">Assistant des visiteurs</a><a href="histoire.html">Histoire</a><a href="art.html">Art &amp; culture</a><a href="patrimoine.html">Patrimoine</a><a href="a-propos.html">À propos</a></div></div>
+  </footer>
+</body>
+</html>
